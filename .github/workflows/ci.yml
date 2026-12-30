@@ -26,6 +26,7 @@ jobs:
   test-apple-platforms:
     name: ${{ matrix.name }}
     runs-on: ${{ matrix.runsOn }}
+    continue-on-error: ${{ matrix.experimental == true }}
     env:
       DEVELOPER_DIR: "/Applications/${{ matrix.xcode }}.app/Contents/Developer"
     timeout-minutes: 20
@@ -34,9 +35,9 @@ jobs:
       matrix:
         include:
           # iOS
+          - { platform: iOS, name: "iOS 27.2", xcode: "Xcode_27.2", runsOn: xcode-27, destination: "OS=27.2,name=iPhone 18 Pro", experimental: true }
           - { platform: iOS, name: "iOS 26.5", xcode: "Xcode_26.5", runsOn: macOS-26, destination: "OS=26.5,name=iPhone 17 Pro" }
-          - { platform: iOS, name: "iOS 18.1", xcode: "Xcode_16.1", runsOn: macOS-14, destination: "OS=18.1,name=iPhone 16 Pro" }
-          - { platform: iOS, name: "iOS 17.4", xcode: "Xcode_15.3", runsOn: macOS-14, destination: "OS=17.4,name=iPhone 15 Pro" }
+          - { platform: iOS, name: "iOS 18.5", xcode: "Xcode_16.4", runsOn: macOS-15, destination: "OS=18.5,name=iPhone 16 Pro" }
     steps:
       - uses: actions/checkout@v7
       - name: ${{ matrix.name }}
